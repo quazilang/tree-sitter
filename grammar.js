@@ -19,8 +19,6 @@ module.exports = grammar({
   // pattern.  We introduce named underscore rules so these literals are
   // reachable from the grammar object and the extraction fires correctly.
   //
-  // _kw_while   — `while` is a reserved keyword in the Quazi compiler (lexer
-  //               emits TokenKind::While) but has no grammar production yet.
   // _kw_platform — `platform` is similarly reserved (TokenKind::Platform).
   //
   // These rules are intentionally unreachable from _item / _stmt / _expr so
@@ -51,7 +49,6 @@ module.exports = grammar({
     // These rules exist solely to register `while` and `platform` as keywords
     // with Tree-sitter's keyword-extraction mechanism (see the `word` comment
     // above).  They are not reachable from any item/stmt/expression rule.
-    _kw_while: $ => 'while',
     _kw_platform: $ => 'platform',
 
     // ── Top-level items ───────────────────────────────────────────────────────
@@ -419,7 +416,7 @@ module.exports = grammar({
     match_arm: $ => seq(
       field('pattern', $.match_pattern),
       optional(seq('if', field('guard', $._expr))),
-      '=>',
+      ':',
       field('body', $._expr),
     ),
 

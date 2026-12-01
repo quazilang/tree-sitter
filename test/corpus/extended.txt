@@ -4,9 +4,9 @@ match expression with guards and patterns
 
 fn classify(x: i32) str {
     ret match x {
-        0 => "zero",
-        n if n > 0 => "positive",
-        _ => "negative",
+        0: "zero",
+        n if n > 0: "positive",
+        _: "negative",
     };
 }
 
@@ -48,8 +48,8 @@ enum match with nested payload patterns
 
 fn handle(msg: Message) void {
     match msg {
-        Message.Data(value) => io.println("{}", value),
-        Message.Closed => io.println("closed"),
+        Message.Data(value): io.println("{}", value),
+        Message.Closed: io.println("closed"),
     };
 }
 
@@ -452,7 +452,7 @@ incomplete match expression recovers
 
 fn f(x: i32) i32 {
     match x {
-        0 =>
+        0:
 
 ---
 

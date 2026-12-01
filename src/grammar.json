@@ -26,10 +26,6 @@
         ]
       }
     },
-    "_kw_while": {
-      "type": "STRING",
-      "value": "while"
-    },
     "_kw_platform": {
       "type": "STRING",
       "value": "platform"
@@ -2470,7 +2466,7 @@
         },
         {
           "type": "STRING",
-          "value": "=>"
+          "value": ":"
         },
         {
           "type": "FIELD",

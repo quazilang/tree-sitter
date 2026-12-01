@@ -4,8 +4,8 @@ struct patterns with literal, shorthand and rest fields
 
 fn f(p: Point) i64 {
     match p {
-        Point { x: 0, y } => y,
-        Point { x, .. } => x,
+        Point { x: 0, y }: y,
+        Point { x, .. }: x,
     }
 }
 
